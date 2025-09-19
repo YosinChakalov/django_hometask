@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - MyBookstore</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="{% url 'book_list' %}" class="logo">MyBookstore</a>
+      <ul class="nav-links">
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'register' %}">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Register</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Register</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 MyBookstore</p>
+  </footer>
+</body>
+</html>

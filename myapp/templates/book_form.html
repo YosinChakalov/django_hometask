@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if view.object %}Edit Book{% else %}Add Book{% endif %} - MyBookstore</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="{% url 'book_list' %}" class="logo">MyBookstore</a>
+      <ul class="nav-links">
+        <li><a href="{% url 'profile' %}">Profile</a></li>
+        <li><a href="{% url 'my_books' %}">My Books</a></li>
+        <li><a href="{% url 'book_add' %}">Add Book</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>{% if view.object %}Edit Book{% else %}Add Book{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 MyBookstore</p>
+  </footer>
+</body>
+</html>

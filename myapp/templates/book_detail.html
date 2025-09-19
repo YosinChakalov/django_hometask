@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ book.title }} - MyBookstore</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="{% url 'book_list' %}" class="logo">MyBookstore</a>
+      <ul class="nav-links">
+        <li><a href="{% url 'profile' %}">Profile</a></li>
+        <li><a href="{% url 'my_books' %}">My Books</a></li>
+        <li><a href="{% url 'book_add' %}">Add Book</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>{{ book.title }}</h1>
+    {% if book.image %}
+      <img src="{{ book.image.url }}" alt="{{ book.title }}" style="max-width: 200px;" />
+    {% endif %}
+    <p>Author: {{ book.author.username }}</p>
+    <p>Price: ${{ book.price }}</p>
+    <p>Quantity: {{ book.quantity }}</p>
+    
+    <div class="action-links">
+      <form method="post" class="action-links" action="{% url 'book_delete' book.pk %}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+      </form>
+      <a href="{% url 'book_edit' book.pk %}">Edit</a> |
+      <a href="{% url 'book_list' %}" style="margin-left: 1rem; text-decoration: none;">back to list</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MyBookstore</p>
+  </footer>
+</body>
+</html>
